@@ -1,7 +1,7 @@
 {
   "name": "fable-advisor",
   "version": "2.1.0",
-  "description": "Architect-as-orchestrator for whichever model runs the session (Haiku, Sonnet, Opus, or Fable): implementation volume flows to cheaper lanes, judgment flows to smarter lanes. Sonnet, Opus, and cross-vendor lanes do the typing; fable-advisor supplies verdicts at commitment boundaries.",
+  "description": "Architect-as-orchestrator for whichever model runs the session (Haiku, Sonnet, Opus, or Fable): implementation volume flows to cheaper lanes automatically; the user-selected model is the ceiling and any lane above it needs explicit user consent. fable-advisor supplies context-clean verdicts at commitment boundaries.",
   "author": {
     "name": "Dan McAteer",
     "url": "https://github.com/DannyMac180"
