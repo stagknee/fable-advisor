@@ -1,7 +1,7 @@
 {
   "name": "fable-advisor",
   "version": "2.1.0",
-  "description": "Run your session on Claude's most capable model as a full-time architect: it writes specs and verdicts while Sonnet, Opus, and GPT-5.5 (via codex) lanes do the typing. Fable-level judgment, Sonnet-level bills.",
+  "description": "Architect-as-orchestrator for whichever model runs the session (Haiku, Sonnet, Opus, or Fable): implementation volume flows to cheaper lanes, judgment flows to smarter lanes. Sonnet, Opus, and cross-vendor lanes do the typing; fable-advisor supplies verdicts at commitment boundaries.",
   "author": {
     "name": "Dan McAteer",
     "url": "https://github.com/DannyMac180"
