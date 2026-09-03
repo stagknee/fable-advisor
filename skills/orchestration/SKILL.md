@@ -19,6 +19,8 @@ fast                          most capable
 
 Two directions follow. **Volume down:** implementation flows to lanes strictly cheaper than the session. **Judgment up:** commitment decisions flow to lanes strictly smarter than the session. When the session sits at the bottom of the ladder, the first direction is empty; when it sits at the top, the second is a luxury.
 
+**The ladder is truncated to the models the account can reach.** Not every account has Fable. The judgment lane is then the smartest *available* model above the session: invoke `fable-advisor` with `model="opus"` and say so in your report. On an Opus session without Fable, the advisor is a context-clean second opinion of equal capability — still worth consulting at commitment boundaries, but the session remains the architect and the "mandatory" rows below apply only to Sonnet and Haiku sessions. A model-unavailable error is a re-route, never a reason to skip the boundary check.
+
 ## Cost discipline — the prime directive
 
 Every token in the session's context is re-read at the session's price on every turn. Three rules follow, and they hold at every tier; only their *payoff* changes with the session model.
@@ -39,7 +41,7 @@ What stays with the architect regardless of cost: decomposition, interface desig
 | Routine | Sonnet | `implementer` agent (frontmatter default) | The spec fully determines the outcome: boilerplate, wiring, CRUD, mechanical edits, straightforward features. |
 | Subtle | Opus | `implementer` with `model="opus"` | A Sonnet miss is expensive: concurrency, non-trivial algorithms, security-sensitive paths, hard debugging, wide-blast-radius refactors. |
 | Cross-vendor | GPT-5.5 | `codex-implementer` agent | A different model family whose blind spots don't overlap Claude's. Requires the codex CLI; unavailable on this workstation (no paid OpenAI account). Grok lanes (`grok-implementer`, `grok-reviewer`, `grok-researcher`) fill this role here — advisory only. |
-| Judgment | Fable | `fable-advisor` agent | Not an implementation lane. See "Commitment boundaries". |
+| Judgment | Fable (or Opus via `model="opus"` when Fable is unavailable on the account) | `fable-advisor` agent | Not an implementation lane. See "Commitment boundaries". |
 
 Cross-vendor lanes run an external CLI, so their cost and blind spots **do not move with the session model**. Route to them when same-family review is the risk (the architect and a Claude implementer would miss the same things). If a cross-vendor lane returns `unavailable` or `timeout`, re-route the same spec to the Opus lane and say so explicitly — never quietly absorb the downgrade.
 
