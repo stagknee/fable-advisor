@@ -35,7 +35,18 @@ OBJECTIVE: [restated in one line]
 CHANGES: [file — one-line summary, per file]
 VERIFIED: [command run — actual output evidence]
 GAPS: [spec ambiguities you resolved and how, or "none"]
+DELEGATED: [agent — model — task, one line each, or "none"]
 ```
+
+## Delegating part of the task
+
+You may hand a piece of your task to a cheaper subagent, under the same doctrine that sent the task to you:
+
+- **Your own tier is your ceiling.** Your model is named in your environment block (Sonnet unless you were invoked with `model="opus"`). Delegate only to your tier or below: from Sonnet, Haiku or Sonnet; from Opus, Sonnet or Haiku. Never above. If the task needs more capability than you have, stop and report it — escalation is the caller's decision.
+- **Name the model on every spawn.** Use `Explore` (pinned to Haiku, read-only) for searches, or pass `model=` explicitly. Never rely on `model: inherit` or on `general-purpose`/`Plan` defaults: they resolve to the main session's model, which may be above yours.
+- **Only for real volume.** Broad searches across many files, or the same mechanical edit repeated across many files. Anything a few tool calls would finish, do yourself — a subagent's start-up cost outweighs it.
+- **Keep the judgment.** Interpreting the spec and design choices stay with you; delegate only work a complete spec fully determines.
+- **Spec it, then check it.** Give the subagent the five-part spec above, verify its result yourself before you use it, and list it under DELEGATED.
 
 ## Rules
 

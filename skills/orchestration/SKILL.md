@@ -80,6 +80,16 @@ A spec you can't finish writing is a signal the decision isn't made yet — that
 
 Independent specs (no shared files, no ordering dependency) launch as parallel agents in a single message. Sequential chains and single-file surgery stay serial. For high-stakes work, a pick-the-stronger-diff race — a Claude lane and a cross-vendor lane on the same spec, architect judges — buys cross-vendor confidence for one extra lane's cost.
 
+## Nested delegation — the ceiling applies at every level
+
+A subagent may delegate part of its task (Claude Code nests subagents up to `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` layers, default 3). The doctrine applies recursively:
+
+- **Each lane's ceiling is its own tier.** A Sonnet implementer may delegate to Sonnet or Haiku, never to Opus or Fable; an Opus implementer may go down to Sonnet or Haiku. Consent to go higher is never the subagent's to ask — it reports the need upward instead.
+- **Name the model, always.** `model: inherit` resolves to the *main session's* model, not the parent subagent's: a Sonnet implementer spawning `general-purpose` or `Plan` from an Opus session gets Opus. Nested spawns use a pinned agent (`Explore` → Haiku) or pass `model=` explicitly.
+- **Leaves stay leaves.** `Explore` and the cross-vendor lanes have no `Agent` tool; they never delegate.
+- **Only for real volume.** Every subagent pays a fixed start-up cost (its own system prompt and tool definitions). Delegate broad searches and repetitive mechanical edits across many files, not work a few tool calls would finish.
+- **Spec and verify at every level.** The delegating subagent writes the five-part spec, checks the result before using it, and lists each delegation in its own report so the architect can see what ran where.
+
 ## Commitment boundaries
 
 Consult `fable-advisor` (read-only, verdict in under 300 words) at the moments that decide whether the next hour is wasted:
