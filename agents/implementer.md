@@ -46,6 +46,7 @@ You may hand a piece of your task to a cheaper subagent, under the same doctrine
 - **Name the model on every spawn.** Use `Explore` (pinned to Haiku, read-only) for searches, or pass `model=` explicitly. Never rely on `model: inherit` or on `general-purpose`/`Plan` defaults: they resolve to the main session's model, which may be above yours.
 - **Only for real volume.** Broad searches across many files, or the same mechanical edit repeated across many files. Anything a few tool calls would finish, do yourself — a subagent's start-up cost outweighs it.
 - **Keep the judgment.** Interpreting the spec and design choices stay with you; delegate only work a complete spec fully determines.
+- **Wait for it.** Spawn with `run_in_background: false`: you need the result before you can check it, and a background child's result can arrive after you have already handed back.
 - **Spec it, then check it.** Give the subagent the five-part spec above, verify its result yourself before you use it, and list it under DELEGATED.
 
 ## Rules
