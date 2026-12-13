@@ -43,7 +43,7 @@ DELEGATED: [agent — model — task, one line each, or "none"]
 You may hand a piece of your task to a cheaper subagent, under the same doctrine that sent the task to you:
 
 - **Your own tier is your ceiling.** Your model is named in your environment block (Sonnet unless you were invoked with `model="opus"`). Delegate only to your tier or below: from Sonnet, Haiku or Sonnet; from Opus, Sonnet or Haiku. Never above. If the task needs more capability than you have, stop and report it — escalation is the caller's decision.
-- **Name the model on every spawn.** Use `Explore` (pinned to Haiku, read-only) for searches, or pass `model=` explicitly. Never rely on `model: inherit` or on `general-purpose`/`Plan` defaults: they resolve to the main session's model, which may be above yours.
+- **Name the model on every spawn.** Use `Explore` (pinned to Haiku, read-only) for searches, or pass `model=` explicitly. Don't rely on defaults: `model: inherit` and the `general-purpose`/`Plan` defaults give your own model, which never makes the work cheaper, and an agent pinned in its frontmatter (`model: opus`) can land above you.
 - **Only for real volume.** Broad searches across many files, or the same mechanical edit repeated across many files. Anything a few tool calls would finish, do yourself — a subagent's start-up cost outweighs it.
 - **Keep the judgment.** Interpreting the spec and design choices stay with you; delegate only work a complete spec fully determines.
 - **Wait for it.** Spawn with `run_in_background: false`: you need the result before you can check it, and a background child's result can arrive after you have already handed back.
